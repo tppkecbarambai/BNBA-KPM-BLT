@@ -1,0 +1,364 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data BNBA KPM BLT DD 2026</title>
+<style>
+    :root {
+        --bg: #f0fdf4; --card: #ffffff; --text: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+        --accent: #16a34a; --accent-light: #dcfce7; --accent-dark: #15803d;
+        --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        --radius: 12px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg); color: var(--text); line-height: 1.6; padding: 12px;
+    }
+.container { max-width: 1400px; margin: 0 auto; }
+.header {
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+        padding: 24px; border-radius: var(--radius); box-shadow: var(--shadow-lg);
+        margin-bottom: 20px; color: white;
+    }
+.header h1 { font-size: 22px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+.header p { font-size: 13px; opacity: 0.95; }
+.status-bar {
+        font-size: 13px; color: var(--text-muted); background: var(--accent-light);
+        padding: 10px 16px; border-radius: 8px; margin-bottom: 16px;
+    }
+.card {
+        background: var(--card); padding: 16px; border-radius: var(--radius);
+        box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 20px;
+    }
+.card-title {
+        font-size: 15px; font-weight: 600; margin-bottom: 16px; color: var(--text);
+        display: flex; align-items: center; gap: 8px;
+    }
+.card-title::before { content: ''; width: 4px; height: 18px; background: var(--accent); border-radius: 2px; }
+.card-title-row {
+        display: flex; justify-content: space-between; align-items: center;
+        margin-bottom: 16px; flex-wrap: wrap; gap: 12px;
+    }
+.table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead { background: var(--accent-light); }
+    th {
+        padding: 10px 8px; text-align: left; font-weight: 600; color: var(--accent-dark);
+        border-bottom: 2px solid var(--accent); white-space: nowrap; font-size: 12px;
+    }
+    td { padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+    tbody tr.data-row:hover { background: #f8fafc; }
+.toolbar {
+        display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center;
+    }
+.toolbar input,.toolbar select {
+        padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px;
+        background: var(--card); color: var(--text); font-size: 13px;
+    }
+.btn-export {
+        padding: 8px 14px; background: var(--accent); color: white; border: none;
+        border-radius: 6px; font-weight: 500; cursor: pointer; font-size: 13px;
+    }
+.btn-export:hover { background: var(--accent-dark); }
+.btn-home {
+    padding: 8px 14px; background: #64748b; color: white; border: none;
+    border-radius: 6px; font-weight: 500; cursor: pointer; font-size: 13px;
+    text-decoration: none; display: inline-block;
+}
+.btn-home:hover { background: #475569; }
+.pagination {
+        display: flex; justify-content: center; align-items: center; gap: 8px;
+        margin-top: 16px; flex-wrap: wrap;
+    }
+.pagination button {
+        padding: 6px 12px; border: 1px solid var(--border); background: var(--card);
+        border-radius: 6px; font-size: 13px; cursor: pointer; color: var(--text);
+    }
+.pagination button:hover { background: var(--accent-light); }
+.pagination button.active { background: var(--accent); color: white; border-color: var(--accent); }
+.pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+.expand-btn {
+        width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--accent);
+        background: white; color: var(--accent); font-weight: 700; font-size: 18px;
+        cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+        line-height: 1; padding: 0; flex-shrink: 0;
+    }
+.expand-btn:hover { background: var(--accent-light); }
+.detail-row { background: #f8fafc!important; }
+.detail-content { padding: 12px; font-size: 12px; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.detail-item { background: white; padding: 8px; border-radius: 6px; border: 1px solid var(--border); }
+.detail-label { font-weight: 600; color: var(--text-muted); font-size: 11px; display: block; margin-bottom: 2px; }
+.detail-value { color: var(--text); font-size: 13px; }
+.footer { text-align: center; padding: 20px; color: var(--text-muted); font-size: 12px; }
+.hide-mobile { display: table-cell; }
+    @media (max-width: 768px) {
+.card-title-row { flex-direction: column; align-items: flex-start; }
+.hide-mobile { display: none; }
+   td { font-size: 12px; padding: 8px 6px; }
+   th { font-size: 11px; padding: 8px 6px; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>DATA BY NAME BY ADDRESS PENERIMA BLT DANA DESA 2026</h1>
+        <p>Kecamatan Barambai - Kabupaten Barito Kuala</p>
+        <div style="margin-top:12px;">
+            <a href="https://tppkecamatanbarambai.blogspot.com/p/penyaluran-blt.html" class="btn-home">🏠 Kembali ke Dashboard</a>
+        </div>
+    </div>
+
+    <div class="status-bar" id="statusBar">⏳ Memuat data BNBA dari Google Sheet...</div>
+
+    <div class="card">
+        <div class="card-title-row">
+            <h2 class="card-title">👥 Daftar Penerima BNBA BLT DD <span id="totalPenerima"></span></h2>
+            <div class="toolbar">
+                <input type="text" id="searchPenerima" placeholder="🔍 Cari NIK / Nama / Alamat..." style="flex: 1; min-width: 200px;">
+                <select id="filterDesaPenerima"><option value="all">Semua Desa</option></select>
+                <button class="btn-export" onclick="downloadPenerimaCSV()">📥 Export CSV</button>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table id="penerimaTable">
+                <thead id="penerimaHead"></thead>
+                <tbody id="penerimaBody"></tbody>
+            </table>
+        </div>
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <div class="footer">
+        <p>Sumber: Google Sheet BNBA Kecamatan Barambai 2026 | Update Otomatis</p>
+    </div>
+</div>
+
+<script type="text/javascript">
+const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vStpwbftdHaC5R3ce-__AvwjNt9Sy7FUkQvCCoo3nveWIipQlw2UMjO4XoLXWMtYg/pub?gid=1382511959&single=true&output=csv';
+const REQUIRED_HEADERS = ['DESA', 'NIK', 'NAMA KEPALA KELUARGA', 'JENIS KELAMIN', 'TANGGAL LAHIR', 'ALAMAT', 'RT', 'RW', 'JENIS PEKERJAAN', 'KRITERIA KPM'];
+const MOBILE_HEADERS = ['DESA', 'NIK', 'NAMA KEPALA KELUARGA', 'ALAMAT'];
+let penerimaData = [];
+let filteredData = [];
+let currentPage = 1;
+const rowsPerPage = 10;
+let expandedRows = {};
+
+function loadSheetData() {
+    if (SHEET_CSV_URL === 'LINK_CSV_KAMU' ||!SHEET_CSV_URL) {
+        document.getElementById('statusBar').innerHTML = '⚠ Ganti LINK_CSV_KAMU untuk load BNBA';
+        return;
+    }
+
+    document.getElementById('statusBar').innerHTML = '⏳ Memuat data BNBA...';
+
+    fetch(SHEET_CSV_URL)
+.then(function(response) {
+            if (!response.ok) throw new Error('Gagal fetch. Sheet belum public?');
+            return response.text();
+        })
+.then(function(csv) {
+            const rows = csv.split('\n').map(function(r) {
+                const result = [];
+                let current = '';
+                let inQuotes = false;
+                for (let i = 0; i < r.length; i++) {
+                    const char = r[i];
+                    if (char === '"') inQuotes =!inQuotes;
+                    else if (char === ',' &&!inQuotes) {
+                        result.push(current.trim());
+                        current = '';
+                    } else {
+                        current += char;
+                    }
+                }
+                result.push(current.trim());
+                return result.map(function(c) { return c.replace(/^"|"$/g, ''); });
+            }).filter(function(r) { return r.length > 1 && r.some(function(c) { return c; }); });
+
+            if (rows.length < 2) throw new Error('Sheet kosong');
+
+            const headers = rows[0];
+            const normalize = function(str) { return String(str).toLowerCase().replace(/\s+/g, ' ').trim(); };
+            const headerMap = {};
+
+            headers.forEach(function(h) {
+                const n = normalize(h);
+                if (n === 'desa') headerMap['DESA'] = h;
+                else if (n === 'nik') headerMap['NIK'] = h;
+                else if (n.indexOf('nama')!== -1 && n.indexOf('kepala')!== -1) headerMap['NAMA KEPALA KELUARGA'] = h;
+                else if (n.indexOf('jenis')!== -1 && n.indexOf('kelamin')!== -1) headerMap['JENIS KELAMIN'] = h;
+                else if (n.indexOf('tanggal')!== -1 && n.indexOf('lahir')!== -1) headerMap['TANGGAL LAHIR'] = h;
+                else if (n === 'alamat') headerMap['ALAMAT'] = h;
+                else if (n === 'rt') headerMap['RT'] = h;
+                else if (n === 'rw') headerMap['RW'] = h;
+                else if (n.indexOf('jenis')!== -1 && n.indexOf('pekerjaan')!== -1) headerMap['JENIS PEKERJAAN'] = h;
+                else if (n.indexOf('kriteria')!== -1) headerMap['KRITERIA KPM'] = h;
+            });
+
+            const missing = REQUIRED_HEADERS.filter(function(h) { return!headerMap[h]; });
+            if (missing.length > 0) throw new Error('Header tidak cocok. Kurang: ' + missing.join(', '));
+
+            penerimaData = rows.slice(1).map(function(row) {
+                const obj = {};
+                REQUIRED_HEADERS.forEach(function(stdHeader) {
+                    const idx = headers.indexOf(headerMap[stdHeader]);
+                    obj[stdHeader] = row[idx] || '';
+                });
+                return obj;
+            }).filter(function(r) { return r['NIK']; });
+
+            if (penerimaData.length === 0) throw new Error('Data kosong. Kolom NIK tidak boleh kosong');
+
+            filteredData = penerimaData;
+            renderPenerimaTable();
+            populateDesaPenerimaFilter();
+            document.getElementById('statusBar').innerHTML = '✅ ' + penerimaData.length + ' data KPM berhasil dimuat';
+        })
+.catch(function(err) {
+            document.getElementById('statusBar').innerHTML = '❌ BNBA gagal: ' + err.message;
+            console.error(err);
+        });
+}
+
+function renderPenerimaTable() {
+    if (penerimaData.length === 0) return;
+    const searchVal = document.getElementById('searchPenerima').value.toLowerCase();
+    const desaFilter = document.getElementById('filterDesaPenerima').value;
+
+    filteredData = penerimaData;
+    if (searchVal) {
+        filteredData = filteredData.filter(function(row) {
+            return Object.values(row).some(function(val) { return String(val).toLowerCase().indexOf(searchVal)!== -1; });
+        });
+    }
+    if (desaFilter!== 'all') {
+        filteredData = filteredData.filter(function(row) { return String(row['DESA']) === desaFilter; });
+    }
+
+    currentPage = 1;
+    expandedRows = {};
+    renderPage();
+}
+
+function renderPage() {
+    const isMobile = window.innerWidth < 768;
+    const displayHeaders = [''].concat(MOBILE_HEADERS);
+
+    document.getElementById('penerimaHead').innerHTML = '<tr>' + displayHeaders.map(function(h) {
+        if (h === '') return '<th style="width:40px;"></th>';
+        return '<th>' + h + '</th>';
+    }).join('') + '</tr>';
+
+    const start = (currentPage - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
+    const pageData = filteredData.slice(start, end);
+
+    let body = '';
+    pageData.forEach(function(row, idx) {
+        const globalIdx = start + idx;
+        const isExpanded = expandedRows[globalIdx];
+
+        body += '<tr class="data-row">';
+        body += '<td><button class="expand-btn" onclick="toggleDetail(' + globalIdx + ')">' + (isExpanded? '−' : '+') + '</button></td>';
+        MOBILE_HEADERS.forEach(function(h) {
+            body += '<td>' + (row[h] || '-') + '</td>';
+        });
+        body += '</tr>';
+
+        if (isExpanded) {
+            body += '<tr class="detail-row"><td colspan="' + displayHeaders.length + '"><div class="detail-content"><div class="detail-grid">';
+            REQUIRED_HEADERS.forEach(function(h) {
+                body += '<div class="detail-item"><span class="detail-label">' + h + '</span><span class="detail-value">' + (row[h] || '-') + '</span></div>';
+            });
+            body += '</div></div></td></tr>';
+        }
+    });
+
+    document.getElementById('penerimaBody').innerHTML = body;
+    document.getElementById('totalPenerima').textContent = '(' + filteredData.length + ' / ' + penerimaData.length + ' KPM)';
+    renderPagination();
+}
+
+function renderPagination() {
+    const totalPages = Math.ceil(filteredData.length / rowsPerPage);
+    if (totalPages <= 1) {
+        document.getElementById('pagination').innerHTML = '';
+        return;
+    }
+
+    let html = '<button onclick="changePage(' + (currentPage - 1) + ')" ' + (currentPage === 1? 'disabled' : '') + '>‹ Prev</button>';
+
+    const maxButtons = 5;
+    let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+    let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+    if (endPage - startPage < maxButtons - 1) startPage = Math.max(1, endPage - maxButtons + 1);
+
+    if (startPage > 1) {
+        html += '<button onclick="changePage(1)">1</button>';
+        if (startPage > 2) html += '<span>...</span>';
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+        html += '<button onclick="changePage(' + i + ')" class="' + (i === currentPage? 'active' : '') + '">' + i + '</button>';
+    }
+
+    if (endPage < totalPages) {
+        if (endPage < totalPages - 1) html += '<span>...</span>';
+        html += '<button onclick="changePage(' + totalPages + ')">' + totalPages + '</button>';
+    }
+
+    html += '<button onclick="changePage(' + (currentPage + 1) + ')" ' + (currentPage === totalPages? 'disabled' : '') + '>Next ›</button>';
+
+    document.getElementById('pagination').innerHTML = html;
+}
+
+function changePage(page) {
+    currentPage = page;
+    expandedRows = {};
+    renderPage();
+    window.scrollTo({ top: document.getElementById('penerimaTable').offsetTop - 20, behavior: 'smooth' });
+}
+
+function toggleDetail(idx) {
+    if (expandedRows[idx]) {
+        delete expandedRows[idx];
+    } else {
+        expandedRows[idx] = true;
+    }
+    renderPage();
+}
+
+function populateDesaPenerimaFilter() {
+    const select = document.getElementById('filterDesaPenerima');
+    const desaSet = {};
+    penerimaData.forEach(function(row) { if(row['DESA']) desaSet[row['DESA']] = true; });
+    select.innerHTML = '<option value="all">Semua Desa</option>';
+    Object.keys(desaSet).sort().forEach(function(desa) {
+        select.innerHTML += '<option value="' + desa + '">' + desa + '</option>';
+    });
+}
+
+function downloadPenerimaCSV() {
+    if (penerimaData.length === 0) return alert('Data belum dimuat');
+    let csv = REQUIRED_HEADERS.join(',') + '\n';
+    penerimaData.forEach(function(row) {
+        csv += REQUIRED_HEADERS.map(function(h) { return '"' + (row[h] || '') + '"'; }).join(',') + '\n';
+    });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'Data_Penerima_BLT_BNBA.csv'; a.click();
+}
+
+document.getElementById('searchPenerima').addEventListener('input', renderPenerimaTable);
+document.getElementById('filterDesaPenerima').addEventListener('change', renderPenerimaTable);
+window.addEventListener('resize', renderPage);
+loadSheetData();
+</script>
+</body>
+</html>
